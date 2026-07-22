@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prezi Lemma Viewer</title>
+
+    <style>
+     :root {
+         --bg: #ffffff;
+         --text: #0f172a;
+         --text-muted: #475569;
+         --border: #e2e8f0;
+         --primary: #2563eb;
+         --def-color: #dc2626;
+         --thm-color: #2563eb;
+     }
+
+     * {
+         box-sizing: border-box;
+     }
+
+     body {
+         margin: 0;
+         padding: 0;
+         background-color: var(--bg);
+         color: var(--text);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+         Roboto, Arial, sans-serif;
+         height: 100vh;
+         display: flex;
+         overflow: hidden;
+     }
+
+     canvas {
+         flex: 1;
+         height: 100vh;
+         display: block;
+         cursor: pointer;
+     }
+
+
+     .sidebar {
+         width: clamp(380px, 30vw, 520px);
+         height: 100vh;
+         background: #ffffff;
+         border-right: 2px solid var(--border);
+
+         padding: 36px 40px;
+
+         display: flex;
+         flex-direction: column;
+         gap: 28px;
+
+         overflow: hidden;
+         flex-shrink: 0;
+     }
+
+
+     /*
+        TOP INFORMATION PANEL
+        Keeps title and description from pushing
+        the lists around.
+      */
+     .sidebar > div:first-child {
+         height: 230px;
+         overflow: hidden;
+         flex-shrink: 0;
+     }
+
+
+     .type-label {
+         font-size: 0.85rem;
+         font-weight: 700;
+         text-transform: uppercase;
+         letter-spacing: 0.05em;
+         margin-bottom: 6px;
+     }
+
+     .type-label.Def {
+         color: var(--def-color);
+     }
+
+     .type-label.Theorem {
+         color: var(--thm-color);
+     }
+
+
+     h1 {
+         margin: 0 0 12px 0;
+         font-size: 1.8rem;
+         font-weight: 700;
+         color: var(--text);
+     }
+
+
+     p.description {
+         margin: 0;
+
+         font-size: 1.05rem;
+         color: var(--text-muted);
+         line-height: 1.5;
+
+         height: 110px;
+         overflow-y: auto;
+     }
+
+
+     /*
+        USES / USED BY SECTIONS
+        Fixed size containers.
+      */
+     .sidebar > div:not(:first-child) {
+         height: 180px;
+         flex-shrink: 0;
+     }
+
+
+     .section-header {
+         font-size: 0.85rem;
+         font-weight: 700;
+         text-transform: uppercase;
+         letter-spacing: 0.05em;
+
+         color: var(--text-muted);
+
+         border-bottom: 2px solid var(--border);
+
+         padding-bottom: 6px;
+         margin-bottom: 12px;
+     }
+
+
+     .list-container {
+         height: 140px;
+         overflow-y: auto;
+         padding-right: 6px;
+     }
+
+
+     .list-container::-webkit-scrollbar {
+         width: 6px;
+     }
+
+     .list-container::-webkit-scrollbar-thumb {
+         background: #cbd5e1;
+         border-radius: 10px;
+     }
+
+
+     ul.item-list {
+         list-style: square;
+
+         padding-left: 20px;
+         margin: 0;
+
+         display: flex;
+         flex-direction: column;
+         gap: 10px;
+     }
+
+
+     ul.item-list li {
+         font-size: 1rem;
+
+         color: var(--text);
+
+         cursor: pointer;
+
+         line-height: 1.4;
+
+         transition: color 0.15s ease;
+     }
+
+
+     ul.item-list li:hover {
+         color: var(--primary);
+         text-decoration: underline;
+     }
+
+
+     .empty-item {
+         cursor: default !important;
+         color: var(--text-muted) !important;
+         text-decoration: none !important;
+     }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="sidebar" id="sidebar">
+
+        <div>
+            <div id="nodeType" class="type-label Theorem">
+                Theorem
+            </div>
+
+            <h1 id="nodeTitle">
+                Selected Lemma
+            </h1>
+
+            <p id="nodeDesc" class="description">
+                Select any element in the diagram to inspect details.
+            </p>
+        </div>
+
+
+        <div>
+            <div class="section-header">
+                Uses
+            </div>
+
+            <div class="list-container">
+                <ul id="dependsOnList" class="item-list"></ul>
+            </div>
+        </div>
+
+
+        <div>
+            <div class="section-header">
+                Used by
+            </div>
+
+            <div class="list-container">
+                <ul id="dependedByList" class="item-list"></ul>
+            </div>
+        </div>
+
+    </div>
+
+
+    <canvas id="canvas"></canvas>
+
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <script
+        id="MathJax-script"
+        async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+    {
+        "id": "schoofs_algorithm",
+        "name": "Schoof's Algorithm",
+        "type": "Theorem",
+        "description": "Schoof's Algorithm gives the correct output for the number on points on an elliptic curve over a finite field.",
+        "dependencies": {
+            "hasse_theorem": 10,
+            "division_polynomials": 10
+        }
+    },
+
+    {
+        "id": "hasse_theorem",
+        "name": "Hasse's Theorem",
+        "type": "Theorem",
+        "description": "For an elliptic curve $E$ in a finite field of order $q$ with $N$ points, we have the bound $$|N-(q+1)| \\leq 2\\sqrt{2}.$$",
+        "dependencies": {
+            "frobenius_map_def": 10
+        }
+    },
+
+    {
+        "id": "division_polynomials",
+        "name": "Division Polynomials",
+        "type": "definition",
+        "description": "asdf", 
+        "dependencies": {}
+    },
+
+    {
+        "id": "frobenius_map_def",
+        "name": "Frobenius Map Definition",
+        "type": "definition",
+        "description": "asdf", 
+        "dependencies": {}
+    }
+]
